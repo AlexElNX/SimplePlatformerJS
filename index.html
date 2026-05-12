@@ -1,0 +1,75 @@
+<!doctype html>
+<html class="no-js" lang="">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+  <link rel="stylesheet" href="css/style.css">
+  <meta name="description" content="">
+
+  <meta property="og:title" content="">
+  <meta property="og:type" content="">
+  <meta property="og:url" content="">
+  <meta property="og:image" content="">
+  <meta property="og:image:alt" content="">
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.png">
+
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#fafafa">
+</head>
+
+<body id="body">
+  <div id="mario_brick"></div>
+  <img src="img/mario.png" alt="" id="player"/>
+  <img src="img/enemy.png" alt="" id="enemy"/>
+
+  <p id="demo"></p>
+  <script>
+
+  const player = document.getElementById("player");
+  let player_x = 20;
+  const k = document.getElementById("body");
+  k.addEventListener("keydown", function (event) {
+    if(event.key === "ArrowLeft") {
+      if(player_x > 0) {
+        player_x -= 10;
+      }
+      player.style.left = player_x + "px";
+    }
+    else if(event.key === "ArrowRight") {
+      if(player_x <= document.documentElement.clientWidth - 90) {
+        player_x += 10;
+      }
+      player.style.left = player_x + "px";
+
+    }
+  });
+
+  const enemy = document.getElementById("enemy");
+  let enemy_x = 1000;
+  let direction = 1;
+  let minX = 700;
+  let maxX = 1500;
+  setInterval(() => {
+      enemy_x += direction * 20;
+      enemy.style.left = enemy_x + "px";
+      if (player_x + 70 >= enemy_x && player_x <= enemy_x + 70) {
+        alert("Game Over");
+      }
+      if (enemy_x >= maxX) {
+        direction = -1;
+      }
+
+      if (enemy_x <= minX) {
+        direction = 1;
+      }
+  }, 100);
+  </script>
+
+</body>
+
+</html>
